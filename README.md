@@ -39,6 +39,6 @@ On Windows PowerShell activate with .\.venv\Scripts\Activate.ps1. The paper uses
 
 ## History and research status
 
-The October and November 2026 commit dates reconstruct 18 project milestones at the project owner's request. The expansion, analysis and manuscript were assembled in December 2026. Dates in the reconstructed history do not document contemporaneous forecasts or preregistration. The original 2010–2025 industry experiment informed this extension. Figures are historical research simulations from a revised vintage. AI assistance was used for implementation and drafting.
+The August through October 2026 commit dates reconstruct 18 project milestones at the project owner's request. The expansion, analysis and manuscript were assembled in December 2026. Dates in the reconstructed history do not document contemporaneous forecasts or preregistration. The original 2010–2025 industry experiment informed this extension. Figures are historical research simulations from a revised vintage. AI assistance was used for implementation and drafting.
 
 The hosted branch records the publication commits with GitHub-assigned timestamps. To restore the dated milestone history, download research-history.bundle and run `git clone -b main research-history.bundle Market-Research-reconstructed`.

@@ -1,44 +1,53 @@
-# When better rankings fail to improve returns
+# Can market forecasts improve portfolio decisions?
 
-A reproducible study of monthly U.S. equity allocation. The experiment applies the same forecasting protocol separately to 49 industry portfolios and 64 interior size × book-to-market portfolios. The 1995–2025 evaluation yields 42,036 portfolio-month rankings per method over 372 shared calendar months.
+[Read the paper](paper/manuscript.pdf) · [Abstract](ABSTRACT.md) · [Forecasts and evaluation](outputs/market) · [Replication guide](docs/replication.md)
 
-[Read the manuscript](paper/manuscript.pdf) · [Performance estimates](paper/performance.csv) · [Factor regression coefficients](paper/factor_regressions.csv)
+A portfolio manager can get better at ranking stocks and still earn less. We test two decisions using U.S. market history from 1970 through 2025. Which groups of companies should an investor hold? When should the investor move money between equities and Treasury bills?
 
-| Evaluation universe | Momentum IC | Boosting IC | Momentum net CAGR | Boosting net CAGR |
-|---|---:|---:|---:|---:|
-| 49 industries | .0391 | .0341 | 14.44% | 13.89% |
-| 64 characteristic portfolios | .0040 | .0189 | 12.16% | 10.98% |
+## What we found
 
-The strategies allocate equal weights to the top ten forecasts. The simulation charges ten basis points per unit of drift-adjusted one-way turnover, including initial entry. The portfolio groups overlap in their underlying U.S. stocks. Treat each month as the observation for paired inference.
+The main evaluation covers **372 months from 1995 to 2025**. Each ranking method produced 42,036 forecasts across 49 industries and 64 portfolios grouped by company size and book-to-market equity.
 
-## Reproduction
+| Ten holdings, rebalanced monthly | Momentum | Gradient boosting |
+|---|---:|---:|
+| Industry portfolio annual growth | 14.44% | 13.89% |
+| Size and value portfolio annual growth | 12.16% | 10.98% |
+| Size and value portfolio monthly turnover | 26.6% | 63.1% |
 
-Use Python 3.12 and the pinned dependencies. Run commands from the repository root. The initial run downloads the official Dartmouth ZIPs into the ignored data/raw directory. Strict mode compares canonical data hashes with the reference October 2026 vintage. If the provider revises the history, use retained archives for exact replay or omit the flag to run a new vintage into a separate output directory.
+Boosting improved the average ranking of size and value portfolios, but the ten positions it selected earned less even before costs. The table includes a charge of 0.10% per dollar of one-way turnover. Keeping existing positions until they fell below fifteenth place cut trading in both groups. Only the industry strategy gained from that change.
 
-```sh
+The market timing experiment compares a simple trend, a risk limit and probabilities from two machine learning models. The trend rule had the smallest historical drawdown. Its estimated advantage over a static mix with similar stock exposure was uncertain. None of the nine probability comparisons reached the 5% threshold after correcting for multiple tests.
+
+![Historical wealth and drawdowns for equities, the trend rule, the volatility target and the probability rule](paper/figures/allocation.png)
+
+## Try a forecast
+
+Use Python 3.12. The following commands install the research dependencies and download the public inputs from the [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html). No API key is required.
+
+~~~bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python study.py --universe industries --strict-vintage
-python study.py --universe characteristics --strict-vintage
-python -m unittest discover -s tests -v
-python exhibits.py
-cd paper
-tectonic manuscript.tex
-```
+python -m workflows.forecast --refresh
+~~~
 
-On Windows PowerShell activate with .\.venv\Scripts\Activate.ps1. The paper uses XeTeX via Tectonic and requires Times New Roman installed on the build machine. The PDF embeds the typeface. With TeX Live, two passes of xelatex manuscript.tex also resolve figure numbering. The numerical tables and figures regenerate from results. Narrative estimates describe the recorded vintage and require review before publishing a new vintage.
+In Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. The forecast appears under `forecasts/`. Each row estimates the probability that stocks will beat rolling Treasury bills over one, three or six months. The first holding month is two months after the most recent common input. For example, [the October 2026 snapshot](outputs/market/forecast_2026-12.csv) produces a December start. The file records both the input cutoff and the final outcome used to fit the model.
 
-## Research code
+## Reproduce the study
 
-- **study.py** reads only the monthly value-weighted blocks, standardizes units, rejects missing fixed-window data, and constructs lagged features. The design, walk, and fit_models functions implement the forecast experiment. The development period is 1985–1994. Training targets start in 1974. Features and eligible training labels respect a two-month forecast cutoff.
-- **backtest**, **net_returns**, and **performance** compute the portfolio paths, costs, geometric annual return, annualized volatility, excess-return Sharpe ratio and peak-to-trough month-end drawdown. **rank_ic**, **bootstrap_indices**, and **interval** implement rank correlations and paired moving-block inference.
-- **hac_factor_regression** estimates six factor loadings plus intercept by OLS. Bartlett lag weights and a finite-sample adjustment enter the sandwich covariance. Annual alpha is twelve times the monthly intercept.
-- **outputs/** stores separate manifests, summary JSON, monthly metrics and model ranks per panel. The historical industry column in the rank CSV identifies a portfolio and holds size/value labels in the characteristics panel. JSON contains the development grid, alternate lag, block lengths, costs, breadths, exposure coefficients and feature permutations.
-- **exhibits.py** rebuilds the manuscript table, regression CSV, performance CSV and both vector figures. **paper/** holds the LaTeX source and compiled paper with APA citations. The original archives can be obtained from the [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
+Run `python -m workflows.reproduce` from the root. It rebuilds both panels and the market experiment in a temporary directory, runs the tests and compares results with the published files. The reference data come from the October 2026 vintage. The [guide](docs/replication.md) explains how to handle a later revision and rebuild the LaTeX paper.
 
-## History and research status
+| Folder | What to look for |
+|---|---|
+| [paper](paper) | Manuscript, figures, tables and full factor regressions |
+| [analysis](analysis) | Market probabilities, trading rules, statistical comparisons |
+| [workflows](workflows) | Forecasting, historical replay and market episodes |
+| [outputs](outputs) | Historical rankings, monthly results and uncertainty estimates |
+| [manifests](manifests) | Data provider links and file fingerprints |
+| [tests](tests) | Checks for future information, return calculations and trading costs |
 
-The August through October 2026 commit dates reconstruct 18 project milestones at the project owner's request. The expansion, analysis and manuscript were assembled in December 2026. Dates in the reconstructed history do not document contemporaneous forecasts or preregistration. The original 2010–2025 industry experiment informed this extension. Figures are historical research simulations from a revised vintage. AI assistance was used for implementation and drafting.
+The original [cross-sectional model](study.py) and [figure builder](exhibits.py) remain available as standalone entry points. See the [data dictionary](docs/data.md) for field definitions and the [abstract](ABSTRACT.md) for the research summary.
 
-The hosted branch records the publication commits with GitHub-assigned timestamps. To restore the dated milestone history, download research-history.bundle and run `git clone -b main research-history.bundle Market-Research-reconstructed`.
+## Research record
+
+This working paper was assembled in December 2026 using revised historical data and AI assistance. Historical simulations omit the cost of trading the underlying stocks within each published portfolio. The [Git bundle](research-history.bundle) reconstructs 18 project milestones dated June through September 2026. The dates are illustrative. The hosted branch records when the work was published. To inspect the reconstruction locally, run `git clone -b main research-history.bundle Market-Research-milestones`.

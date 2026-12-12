@@ -84,7 +84,7 @@ def monthly_table(text: str, expected_marker: str | None = None) -> pd.DataFrame
     return frame.replace([-99.99, -999, -999.99], np.nan) / 100
 
 
-def ingest(raw_dir: Path, refresh: bool, offline: bool, universe="industries") -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def ingest(raw_dir: Path, refresh: bool, offline: bool, universe="industries", end=END) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     if refresh and offline:
         raise ValueError("Choose either --offline or --refresh")
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -127,7 +127,7 @@ def ingest(raw_dir: Path, refresh: bool, offline: bool, universe="industries") -
             frame = frame.loc[:, columns]
         elif key == "industry" and len(frame.columns) != 49:
             raise ValueError("Expected 49 industry portfolios")
-        months = pd.period_range(SOURCE_START, END, freq="M")
+        months = pd.period_range(SOURCE_START, frame.index[-1] if end is None else end, freq="M")
         used = frame.reindex(months).sort_index(axis=1)
         if not np.isfinite(used.to_numpy()).all():
             raise ValueError(f"Missing or nonfinite observations in the fixed coverage window for {key}")
@@ -139,6 +139,9 @@ def ingest(raw_dir: Path, refresh: bool, offline: bool, universe="industries") -
             "source_start": str(frame.index[0]), "source_end": str(frame.index[-1]),
         }
         frames[key] = used
+    if end is None:
+        common_end = min(frame.index[-1] for frame in frames.values())
+        frames = {key: frame.loc[:common_end] for key, frame in frames.items()}
     factor_data = frames["factors"].join(frames["momentum"]).loc[:, FACTORS + ["RF"]]
     if (frames["industry"] <= -1.0).any().any():
         raise ValueError("Unable to compound an industry return at or below -100%")

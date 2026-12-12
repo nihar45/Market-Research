@@ -3,3 +3,7 @@ __pycache__/
 data/raw/
 rerun/
 Rerun_*
+forecasts/
+paper/*.aux
+paper/*.log
+paper/*.out

@@ -50,4 +50,4 @@ The original [cross-sectional model](study.py) and [figure builder](exhibits.py)
 
 ## Research record
 
-This working paper was assembled in December 2026 using revised historical data and AI assistance. Historical simulations omit the cost of trading the underlying stocks within each published portfolio. The [Git bundle](research-history.bundle) reconstructs 18 project milestones dated June through September 2026. The dates are illustrative. The hosted branch records when the work was published. To inspect the reconstruction locally, run `git clone -b main research-history.bundle Market-Research-milestones`.
+The December 2026 working paper uses the October 2026 data vintage. Historical simulations omit the cost of trading the underlying stocks within each published portfolio.

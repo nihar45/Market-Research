@@ -13,6 +13,14 @@ The first command downloads missing inputs, checks the analysis-window hashes in
 
 For the publication build, install Times New Roman and Tectonic. Run `python -m workflows.reproduce --offline --paper`. This rebuilds the figure and table files from verified outputs and compiles paper/manuscript.tex. Tectonic may fetch packages on its first run. The report's discussion refers to the published sample. Review the prose and figures after changing a date, fee or model.
 
+## Reproduce the compound growth comparison
+
+Run `python -m analysis.growth` to rebuild [paired_growth.csv](../outputs/market/paired_growth.csv) from the two published monthly metrics files. This step works without downloading the original data. The full replay above checks the same calculation using freshly fitted models.
+
+Each row compares the two ten-position strategies at a charge of ten basis points per unit of one-way turnover. Read the rows with `block_months=12` for the main estimates. The other rows vary only the bootstrap block length. The columns ending in `_pct` give compound annual growth in percent. Those ending in `_pp` give the difference (boosting minus momentum) and its 95% percentile limits in percentage points.
+
+The code uses the same calendar indices for both strategies in each of 4,999 draws and compounds each path separately. The saved monthly returns include their original trading costs. The bootstrap measures uncertainty conditional on the historical positions. The annualized arithmetic mean differences in `study_results.json` answer a separate question.
+
 ## Run a different vintage
 
 The data provider can revise older returns. To keep a new run separate from the paper's outputs, use the following directory structure. Run these commands from the repository root after saving the archived raw inputs. They refresh the raw cache. If a provider updates between downloads, compare both manifests and repeat with a common vintage.

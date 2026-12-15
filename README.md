@@ -1,24 +1,29 @@
-# Can market forecasts improve portfolio decisions?
+# Can Gradient Boosting Beat Momentum After Trading Costs?
 
 [Read the paper](paper/manuscript.pdf) · [Abstract](ABSTRACT.md) · [Forecasts and evaluation](outputs/market) · [Replication guide](docs/replication.md)
 
-A portfolio manager can get better at ranking stocks and still earn less. We test two decisions using U.S. market history from 1970 through 2025. Which groups of companies should an investor hold? When should the investor move money between equities and Treasury bills?
+If a model ranks 64 portfolios more accurately, should you trust it to pick the best ten? We compared gradient boosting with **12–2 momentum** over 372 months from January 1995 through December 2025. Momentum ranks portfolios by their compounded return over the prior eleven months, skipping the most recent month.
 
 ## What we found
 
-The main evaluation covers **372 months from 1995 to 2025**. Each ranking method produced 42,036 forecasts across 49 industries and 64 portfolios grouped by company size and book-to-market equity.
+Momentum had the higher compound annual growth rate in both groups after simulated trading costs. The intervals below show how uncertain the differences are.
 
-| Ten holdings, rebalanced monthly | Momentum | Gradient boosting |
-|---|---:|---:|
-| Industry portfolio annual growth | 14.44% | 13.89% |
-| Size and value portfolio annual growth | 12.16% | 10.98% |
-| Size and value portfolio monthly turnover | 26.6% | 63.1% |
+| Ten equal positions, rebalanced monthly | Boosting | Momentum | Growth gap in percentage points | 95% interval |
+|---|---:|---:|---:|---:|
+| 49 U.S. industries | 13.89% | 14.44% | −0.55 | −4.12 to 3.45 |
+| 64 size and value portfolios | 10.98% | 12.16% | −1.18 | −3.98 to 1.52 |
 
-Boosting improved the average ranking of size and value portfolios, but the ten positions it selected earned less even before costs. The table includes a charge of 0.10% per dollar of one-way turnover. Keeping existing positions until they fell below fifteenth place cut trading in both groups. Only the industry strategy gained from that change.
+Each gap subtracts momentum’s growth rate from boosting’s. Both intervals include zero. The historical results leave considerable uncertainty about which strategy would earn more in another sample.
 
-The market timing experiment compares a simple trend, a risk limit and probabilities from two machine learning models. The trend rule had the smallest historical drawdown. Its estimated advantage over a static mix with similar stock exposure was uncertain. None of the nine probability comparisons reached the 5% threshold after correcting for multiple tests.
+The size and value portfolios reveal why the rankings alone can mislead. Boosting raised the average rank correlation from 0.004 to 0.019. Its ten selections still earned 0.70 percentage points less per year before costs. Monthly turnover averaged 63.1% for boosting and 26.6% for momentum, widening the gap by another 0.48 points.
 
-![Historical wealth and drawdowns for equities, the trend rule, the volatility target and the probability rule](paper/figures/allocation.png)
+## How we tested it
+
+1. **Separate training from evaluation.** We used 75,936 monthly portfolio returns from 1970 through 2025. We selected model settings using 1985–1994, then refitted gradient boosting and ridge regression each January with data available through the previous November.
+2. **Make the same investment decision.** Each method ranked the two groups separately every month. We invested 10% in each of the ten highest-ranked portfolios and charged 0.10% per dollar of one-way turnover. Replacing 40% of the portfolio therefore cost 0.04%.
+3. **Measure the uncertainty.** We resampled the same stretches of months for both strategies 4,999 times and recomputed their growth rates. The table uses twelve-month blocks. [Six- and twenty-four-month checks](outputs/market/paired_growth.csv) also gave intervals spanning zero.
+
+The [exit-rule experiment](outputs/market/retention.csv) kept holdings until they fell below fifteenth place. That reduced trading in both groups and improved net growth only for industries. A separate test of market timing found that [none of nine probability forecasts](outputs/market/paired_losses.csv) beat the historical frequency of stocks outperforming Treasury bills at the 5% level after correction for multiple comparisons.
 
 ## Try a forecast
 
@@ -50,4 +55,4 @@ The original [cross-sectional model](study.py) and [figure builder](exhibits.py)
 
 ## Research record
 
-The December 2026 working paper uses the October 2026 data vintage. Historical simulations omit the cost of trading the underlying stocks within each published portfolio.
+The December 2026 analysis uses the October 2026 data vintage. Historical simulations omit the cost of trading the underlying stocks within each published portfolio.

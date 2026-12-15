@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 import pandas as pd
+from analysis.growth import growth_table
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +30,7 @@ def main():
             run("study.py", "--universe", name, "--strict-vintage", "--output", str(out), *flags)
         run("-m", "workflows.forecast", "--study", "--offline", "--as-of", "2026-10",
             "--output", str(out / "market"))
+        growth_table(out).to_csv(out / "market/paired_growth.csv", index=False)
         run("-m", "unittest", "discover", "-s", "tests", "-v")
         for file in sorted(reference.glob("*/*.csv")):
             candidate = out / file.relative_to(reference)

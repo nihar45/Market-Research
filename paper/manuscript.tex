@@ -2,11 +2,11 @@
 \usepackage[paperwidth=168mm,paperheight=240mm,inner=19mm,outer=19mm,top=21mm,bottom=19mm,headheight=13pt,headsep=8pt,footskip=23pt]{geometry}
 \usepackage{fontspec,amsmath,graphicx,fancyhdr,booktabs,titlesec,caption,hyperref}
 \setmainfont{Times New Roman}
-\hypersetup{hidelinks,pdftitle={Can market forecasts improve portfolio decisions?},pdfauthor={Nihar Mahajan}}
+\hypersetup{hidelinks,pdftitle={Can Gradient Boosting Beat Momentum After Trading Costs?},pdfauthor={Nihar Mahajan}}
 \urlstyle{same}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[CE]{\footnotesize\itshape Empirical capital markets research, working paper, December 2026}
-\fancyhead[CO]{\footnotesize\itshape N. Mahajan. Can market forecasts improve portfolio decisions?}
+\fancyhead[CE]{\footnotesize\itshape Empirical capital markets research, December 2026}
+\fancyhead[CO]{\footnotesize\itshape N. Mahajan. Gradient boosting versus momentum after trading costs}
 \fancyfoot[LE,RO]{\small\bfseries\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \titleformat{\section}{\large\bfseries}{\thesection.}{.4em}{}
@@ -25,33 +25,33 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{empty}
-\begin{flushright}\small\textbf{Empirical capital markets research}\\Working paper, December 2026\\
+\begin{flushright}\small\textbf{Empirical capital markets research}\\December 2026\\
 \href{https://github.com/nihar45/Market-Research}{Data, code and replication materials}\end{flushright}
 \vspace{-8pt}\hrule
 \begin{center}
 \vspace{8pt}
-{\large\bfseries CAN MARKET FORECASTS IMPROVE PORTFOLIO DECISIONS?\\[3pt]
-EVIDENCE FROM U.S. EQUITY ROTATION AND MARKET TIMING\par}
+{\large\bfseries CAN GRADIENT BOOSTING BEAT MOMENTUM\\[3pt]
+AFTER TRADING COSTS?\par}
 \vspace{10pt}
 {\large\bfseries Nihar MAHAJAN\par}
 \smallskip
 \textit{Independent research, Vancouver, Canada}
 \end{center}
 \begin{list}{}{\setlength{\leftmargin}{5mm}\setlength{\rightmargin}{5mm}}
-\item\small\textbf{Abstract.} A manager who ranks industries and a manager who decides how much to invest in equities face different forecasting problems. We study both decisions using monthly U.S. returns from 1970 through 2025. An expanding-window evaluation from 1995 through 2025 compares momentum, ridge regression and gradient boosting across 49 industries and 64 portfolios sorted by size and book-to-market equity. A second experiment estimates the probability that equities outperform Treasury bills over one, three and six months. In the size and value portfolios, boosting raises mean rank correlation from 0.004 to 0.019, yet the ten highest-ranked positions earn 10.98\% annually after modeled costs, compared with 12.16\% for momentum. Allowing incumbents to remain in the top fifteen reduces trading in both universes and improves net growth only in industries. None of the nine probability comparisons clears a 5\% familywise threshold. A simple trend rule reduces the largest month-end drawdown from 50.3\% to 20.2\%, although its estimated advantage over a portfolio with comparable equity exposure remains uncertain. These results show how position selection, trading and market exposure shape the economic value of a forecast.
+\item\small\textbf{Abstract.} This paper examines whether gradient boosting improves the net compound growth of U.S. equity portfolios relative to a momentum strategy. We use monthly returns from 1970 to 2025 for 49 industries and 64 portfolios formed on size and book-to-market equity. From 1995 to 2025, each strategy invested equal amounts in its ten highest-ranked portfolios each month. We refitted the models annually on an expanding sample and charged ten basis points per unit of one-way turnover. Gradient boosting earned 13.89\% a year in industries and 10.98\% in the size and value portfolios. Momentum earned 14.44\% and 12.16\%, respectively. Both 95\% block bootstrap intervals for the growth differences included zero. In the size and value portfolios, boosting improved the average rank correlation from 0.004 to 0.019. Its ten selections earned less before costs, and higher turnover widened the shortfall. The results illustrate how a more accurate ranking of the full investment universe can coexist with lower returns on the positions held.
 
-\smallskip\noindent\textbf{Keywords:} machine learning, equity premium, industry momentum, portfolio turnover, market timing, probability calibration.
+\smallskip\noindent\textbf{Keywords:} gradient boosting, industry momentum, portfolio selection, transaction costs, return predictability.
 
 \smallskip\noindent\textbf{JEL Classification:} C53, G11, G17.
 \end{list}
 \section*{Introduction}
-Suppose a fund owns ten industries. At the next rebalance, the industry ranked tenth slips to eleventh. A strict ranking rule replaces it, even if the expected returns of the two candidates are nearly identical. A portfolio manager has a second option. Keep the incumbent until its ranking deteriorates further. The difference between these decisions is a trade, a cost and an exposure to a different set of companies. A rank correlation gives no indication of the cost of making that switch.
+A manager who holds ten industries faces a decision when the tenth-ranked industry slips to eleventh. Replacing it costs money. Keeping it means passing up a higher-ranked alternative. A model can improve the order of the bottom thirty industries without changing a single holding.
 
-A similar problem arises at the level of the whole market. An estimate that stocks have a 55\% chance of beating Treasury bills tells us how often one outcome might occur. It leaves open the size of a loss when the forecast is wrong. A model could correctly call most months and still hold the full equity position during the worst decline of the sample.
+We ask whether gradient boosting delivered higher compound annual growth than 12--2 momentum from January 1995 through December 2025 when each strategy held ten equally weighted U.S. equity portfolios and paid ten basis points per unit of one-way turnover. We run the comparison separately for industries and for portfolios formed on size and book-to-market equity. The first grouping captures sector movements. The second allows a strategy to rotate across groups of firms with similar valuations and market capitalizations.
 
-This paper studies those two decisions together. The first experiment ranks portfolios each month and asks whether more flexible forecasting improves the allocation of a fixed equity budget. The second estimates the probability that the broad equity market will outperform a sequence of one-month Treasury bills. Both experiments use the same historical window, a common delay in the information available to the model and explicit trading costs. We trace performance from the forecast through to the positions held.
+We follow each forecast through three steps. We measure the quality of the full ranking, calculate the gross return on the ten selected positions and deduct the cost of rebalancing. This sequence separates the effect of the holdings from the effect of trading. We then change the exit threshold while holding the forecasts fixed. The resulting comparison shows what a manager could have gained by tolerating small declines in rank.
 
-Three questions guide the analysis. Does a nonlinear model improve the ordering of next month's returns relative to momentum? When a model trades frequently, can a rule that tolerates small changes in rank recover the cost of those trades? Finally, how much of the difference between an equity timing rule and a fully invested portfolio can be explained by the amount of equity held?
+A secondary analysis asks whether forecasts of the broad equity premium help an investor allocate capital between stocks and Treasury bills. In that setting, time spent in the market can explain much of a strategy's return and drawdown. We therefore compare each timing rule with a fixed allocation that has the same average equity exposure. The timing results are separate from the test of portfolio selection.
 
 \section{Related research and economic motivation}
 \subsection{Relative returns and industry momentum}
@@ -94,7 +94,7 @@ For a position held in month $t$, predictors end at the close of $t-2$. One comp
 
 The code enforces this restriction at every refit. A regression test changes all returns after a historical cutoff and verifies that the forecast at that cutoff is identical. Another checks the compound-return calculation at the end of the sample. These tests guard against different errors. A valid training window cannot repair a predictor accidentally computed with a future return.
 
-An earlier version of this study examined 2010--2025. The present version extends that window back to 1995 and includes the second panel and the market-direction task. Choices made during this extension could reflect what we learned from the earlier work. The exercise is a retrospective evaluation of a forecasting protocol. The dates of the observations and the development history of the software serve different purposes.
+This is a retrospective study. Prior examination of 2010--2025 returns may have influenced the choice of portfolios and trading rules. The out-of-sample designation describes the separation between estimation and evaluation dates at each refit. It does not imply that the full research design was fixed before the evaluation period.
 
 \section{Forecasting methods}
 \subsection{Ranking the equity cross-section}
@@ -104,7 +104,7 @@ For the $N$ portfolios within a panel, define the active return of portfolio $i$
 \end{equation}
 The realized panel mean enters the label and is observed only at the end of the target month. Subtracting it leaves the ordering of returns unchanged. It removes the return common to an equal investment in every portfolio. This is the relevant comparison for a manager whose decision is which industries to overweight.
 
-Our first ranking uses compounded returns from $t-12$ to $t-2$. The second uses the trailing 36-month mean active return. The two regression models observe these histories alongside short-term reversal, intermediate momentum, risk and market conditions. Table 2 summarizes the 15 features. For each of the ten portfolio-level inputs we divide its within-month rank by the panel size and subtract one half. The transformation limits the influence of extreme returns. It also hides the absolute distance between adjacent portfolios.
+The 12--2 momentum benchmark ranks portfolios by their compounded returns over the eleven months from $t-12$ through $t-2$, skipping the most recent month. The second uses the trailing 36-month mean active return. The two regression models observe these histories alongside short-term reversal, intermediate momentum, risk and market conditions. Table 2 summarizes the 15 features. For each of the ten portfolio-level inputs we divide its within-month rank by the panel size and subtract one half. The transformation limits the influence of extreme returns. It also hides the absolute distance between adjacent portfolios.
 
 \begin{table}[htbp]\centering\small
 \caption{Inputs to the cross-sectional regressions}
@@ -120,7 +120,7 @@ Interactions & Eleven-month momentum rank times a negative market trend indicato
 
 Ridge regression minimizes squared errors with a penalty $\lambda\sum_j\beta_j^2$ on standardized slopes. We use the training means and standard deviations to scale inputs in the next forecast year. The penalty constrains coefficients when several momentum windows convey similar information. Gradient boosting instead fits successive shallow trees to reduce the residual error. For example, the relevance of a prior drawdown may depend on market volatility. The tree can estimate a different relation on either side of a volatility split.
 
-We choose configurations by average monthly Spearman rank correlation in 1985--1994. Ridge penalties are 10, 100, 1,000 and 10,000. Boosting combines maximum leaves of 7 or 15 with either 80 iterations and a minimum leaf size of 100 or 160 iterations and a minimum size of 250. Learning rate is 0.045 and the squared penalty on leaf values is 1. The industry model selects the largest ridge penalty and seven leaves with 80 iterations. The characteristic model selects the smallest penalty and fifteen leaves with 160 iterations. Annual refits then use these settings throughout the evaluation.
+We select the configuration with the highest average monthly Spearman rank correlation in 1985--1994. Ridge penalties are 10, 100, 1,000 and 10,000. Boosting combines maximum leaves of 7 or 15 with either 80 iterations and a minimum leaf size of 100 or 160 iterations and a minimum size of 250. Learning rate is 0.045 and the squared penalty on leaf values is 1. The industry model selects the largest ridge penalty and seven leaves with 80 iterations. The characteristic model selects the smallest penalty and fifteen leaves with 160 iterations. Annual refits then use these settings throughout the evaluation.
 
 \subsection{Forecasting market direction}
 For a holding period of $h$ months beginning in $t$, define the event
@@ -143,7 +143,7 @@ A 70\% forecast incurs a loss of 0.09 if stocks win and 0.49 if they lose. A for
 
 To compare forecasts we difference losses on identical calendar dates. A circular moving-block bootstrap draws 4,999 samples of adjacent months with replacement, wrapping at the sample boundary (Politis \& Romano, 1991). Each draw preserves the pairing of methods. Our baseline uses twelve-month blocks, with six and twenty-four months as checks. Overlapping multi-month labels share realized returns. Treating these observations as independent would miss this source of dependence.
 
-We report percentile intervals and use centered resampled loss differences for approximate two-sided tests of equal mean loss. Holm's (1979) step-down procedure adjusts the nine directional tests as one family at each block length. The trading rules, subsamples and portfolio sensitivities remain exploratory. Uncertainty is conditional on the sequence of fitted forecasts. Resampling the realized scores cannot recover the uncertainty associated with selecting a model or deciding to extend an earlier study.
+We report percentile intervals and use centered resampled loss differences for approximate two-sided tests of equal mean loss. Holm's (1979) step-down procedure adjusts the nine directional tests as one family at each block length. The trading rules, subsamples and portfolio sensitivities remain exploratory. Uncertainty is conditional on the sequence of fitted forecasts. Resampling the realized scores cannot recover the uncertainty associated with selecting a model or choosing a trading rule.
 
 \section{Trading rules and capital allocation}
 \subsection{Position changes and costs}
@@ -158,6 +158,14 @@ R_t&=(1-cT_t)(1+G_t)-1 .
 \end{align}
 At ten basis points per unit of turnover, replacing 40\% of capital costs four basis points before the month's return. Initial entry from bills counts as a full unit for the all-equity strategies. The simulations charge for changes between published portfolios. Trading within a research portfolio and the cost of obtaining an instrument that tracks it would require separate estimates.
 
+\subsection{Primary comparison and statistical uncertainty}
+For each strategy $s$, let $R_{s,t}$ denote the monthly net return from equation (5). For $M=372$ months, the growth difference in percentage points is
+\begin{equation}
+ g_s=\left[\prod_{t=1}^{M}(1+R_{s,t})\right]^{12/M}-1,\qquad
+ \Delta=100\left(g_{\mathrm{boosting}}-g_{\mathrm{momentum}}\right).
+\end{equation}
+A positive $\Delta$ favors boosting. We draw the same calendar blocks for both strategies and recompute both growth rates in each of 4,999 draws. The 2.5th and 97.5th percentiles of the paired differences give a 95\% interval for each panel. We resample realized net returns, so the turnover charge attached to each month stays with it. We also compare the original gross return paths to measure how much of the observed gap precedes trading costs.
+
 \subsection{Market timing and exposure}
 We compare full equity exposure with three allocations between the market and bills. The trend rule takes the equity position if the trailing twelve-month total return through $t-2$ is positive. The risk rule holds the smaller of one and 0.12 divided by annualized twelve-month volatility. The probability rule holds equity when the one-month mean model probability is at least 50\%. Any remainder earns the monthly bill return. These rules use no leverage. Only the one-month model drives the probability trade, avoiding overlapping investment tranches.
 
@@ -166,7 +174,10 @@ A manager could stay out of the market more often and experience a smaller loss 
 Compound annual growth (CAGR) annualizes terminal wealth geometrically. We scale monthly standard deviations by $\sqrt{12}$ and use the same multiplier for the ratio of monthly mean excess return to its standard deviation. Maximum drawdown is the largest proportional fall from a prior month-end peak, including the starting dollar. A paired annualized mean difference uses twelve times the average monthly difference. This last quantity can differ materially from the difference between two CAGRs.
 
 \section{Empirical results}
-\subsection{The economic value of a better ranking}
+\subsection{Does boosting improve net compound growth?}
+Momentum earned higher compound returns in both panels (Table 3). Across industries, annual growth was 13.89\% for boosting and 14.44\% for momentum. The difference was $-0.55$ percentage points, with a 95\% interval of $[-4.12,3.45]$. Across size and value portfolios, growth was 10.98\% for boosting and 12.16\% for momentum. The difference was $-1.18$ points $[-3.98,1.52]$. The intervals include zero for both panels at all three block lengths. The sample therefore leaves room for either strategy to have an advantage.
+
+\subsection{Where did the difference arise?}
 In the industry panel, momentum has both the highest mean IC and the highest net compound growth. The average IC difference between boosting and momentum is $-0.0050$ with a 95\% block interval of $[-0.0284,0.0195]$. In the characteristic panel the sign reverses. Boosting improves rank correlation by 0.0149 $[-0.0141,0.0454]$, and ridge improves it by 0.0215 $[-0.0077,0.0510]$. Both intervals include zero. The average ranking advantage is uncertain even before considering whether the model earns more on the positions selected.
 
 \begin{table}[htbp]\centering\small
@@ -176,10 +187,12 @@ In the industry panel, momentum has both the highest mean IC and the highest net
 \note{CAGR and drawdown are based on month-end wealth after a charge of 10 basis points per unit of one-way turnover. Turnover is the monthly mean. The equal-weight reference holds the full panel and produces no ranks.}
 \end{table}
 
-A look at the top ten clarifies the discrepancy. Characteristic momentum grows at 12.52\% before costs and 12.16\% after them. Boosting grows at 11.82\% and 10.98\%, respectively. Roughly 0.70 percentage points of the 1.18 point net CAGR gap are already present in gross compound growth. The remaining 0.48 points reflect the difference in the effect of the trading charge. A model can improve its full ranking by placing weak portfolios near the bottom without identifying unusually profitable positions at the top.
+In industries, the gap begins before trading costs. Boosting earned 14.44\% gross against 14.77\% for momentum. Monthly turnover averaged 39.8\% and 24.4\%, respectively. Deducting trading costs widened the gap by about 0.21 percentage points a year.
+
+In the size and value panel, boosting earned 11.82\% gross against 12.52\% for momentum. Its average monthly turnover was 63.1\%, more than twice momentum's 26.6\%. Of the 1.18 percentage point net shortfall, about 0.70 points arose from the holdings and 0.48 points from the difference in trading costs. Even free rebalancing would have left the top ten selected by boosting behind.
 
 \chart{wealth}{Net growth of one dollar invested at the start of 1995. Vertical scales are logarithmic. Each panel uses its own opportunity set.}
-The paired annualized arithmetic net difference between boosting and momentum is $-0.12$ percentage points in industries (95\% interval $[-3.59,3.83]$) and $-1.19$ points in the characteristic panel ($[-3.95,1.38]$). More than one interpretation remains consistent with those ranges. A different sequence of market conditions could have favored boosting or produced a larger shortfall.
+For comparison, annualizing the mean monthly net return difference gives $-0.12$ percentage points for industries and $-1.19$ for size and value. The industry result differs from the compound growth gap because the boosting portfolio also experienced higher volatility. Table 3 reports the corresponding Sharpe ratios and peak losses.
 
 \subsection{Can a more patient rebalance help?}
 Table 4 isolates changes to the exit rule while keeping the signal, target number of holdings and cost rate fixed. In industries, the wider exit threshold saves enough trading to offset a small reduction in gross growth. In the characteristic panel, the loss of gross growth is larger than the saving. This comparison separates the predictive question from a decision a portfolio manager can change without retraining a model.
@@ -200,7 +213,7 @@ Size and value & 15 & 52.43 & 11.55 & 10.85\\\bottomrule
 \subsection{Stability, concentration and information delay}
 The characteristic-panel IC advantage of boosting is 0.0128 during 1995--2009 and 0.0169 during 2010--2025. Its annualized net return gap changes from $-2.39$ to $-0.07$ percentage points. The industry IC gap moves from $-0.0105$ to $0.0002$. Figure 2 shows substantial variation within each period. Conclusions based on a single favorable decade would be sensitive to the choice of starting point.
 
-Our earlier five-industry simulation motivated a check on concentration. Holding just five positions raises the weight of each selected industry to 20\%. Over the longer sample, the annualized arithmetic advantage of five-industry boosting over five-industry momentum is 1.47 percentage points, with a 95\% interval of $[-4.06,8.26]$. The lower limit admits sizable underperformance. We retain ten holdings as the main comparison.
+Holding just five positions raises the weight of each selected industry to 20\%. Over the longer sample, the annualized arithmetic advantage of five-industry boosting over five-industry momentum is 1.47 percentage points, with a 95\% interval of $[-4.06,8.26]$. The lower limit admits sizable underperformance. We retain ten holdings as the main comparison.
 
 When the cutoff moves back one more month for both signals and training labels, the mean industry IC difference for boosting falls to $-0.0242$ $[-0.0454,-0.0055]$. The estimated net return gap becomes $-2.92$ points $[-6.52,0.29]$. This exploratory timing check matters for any implementation that depends on monthly publication dates. A data delay can change which industries enter the portfolio even when the fitted model is otherwise identical.
 
@@ -222,7 +235,7 @@ Industry momentum has a positive momentum loading of 0.444. The corresponding es
 
 The industry boosting intercept is positive even though the paired difference against momentum is negative. The regression asks whether boosting earns more than the diversified basket after allowing for common risk exposures. The direct trading comparison asks whether an investor who already holds industry momentum would have gained by switching. The investor's current allocation determines which question is economically relevant.
 
-\section{Market direction and downside risk}
+\section{Secondary analysis of market direction and downside risk}
 \subsection{Probabilities across holding periods}
 Equities outperform bills in 64.2\% of the one-month windows, 69.5\% of the three-month windows and 72.5\% of the six-month windows. These frequencies explain why a high classification rate alone can be misleading. The historical baseline classifies every one-month observation as an equity win. It gets 239 of 372 months right. The average of the two fitted models gets 240 right.
 
@@ -252,21 +265,22 @@ The blended rule holds equities in 359 of 372 months. It has the highest simulat
 
 A comparison with the exposure-matched benchmark gives a more cautious reading. The trend rule earns an estimated 1.85 annualized percentage points more than a fixed 79.8\% equity allocation. Its interval extends from $-0.69$ to $4.51$ points. The corresponding advantage for the probability rule is 0.81 points $[-0.40,2.48]$. For the volatility target, the estimated difference is $-0.82$ points $[-2.37,0.58]$. In each case a static mix could plausibly match the dynamic strategy's mean return.
 
-\chart{allocation}{Net wealth and losses from previous month-end highs. These paths share a common starting date and cost assumption.}
+\begin{figure}[!htbp]\centering\includegraphics[width=.94\linewidth]{figures/allocation.pdf}\caption{Net wealth and losses from previous month-end highs. These paths share a common starting date and cost assumption.}\end{figure}
 \subsection{Two paths through a falling market}
 From October 2007 through March 2009 the fully invested portfolio loses 44.7\%. The trend rule is in equities for five of those eighteen months and loses 10.6\%. The probability rule loses 44.7\%. Over February through April 2020 the trend and probability rules both stay fully invested, losing 9.4\% alongside equities. A long lookback has time to register a persistent decline. It can remain positive throughout a rapid fall and recovery. These windows were selected after inspecting history and illustrate mechanics rather than the expected size of future protection.
 
 The volatility rule faces a different limitation. Its input updates only after returns have occurred. A sharp move may lead it to reduce risk after a loss and miss part of the rebound. Conversely, low measured volatility cannot increase its position beyond 100\%. That cap makes the average position smaller than full exposure and constrains performance when markets rise steadily.
 
-\section{Using the forecasting workflow}
+\section{An application to the October 2026 data release}
 Each forecast file states the first holding month, signal cutoff, final eligible training outcome, number of training observations and horizon. A researcher can reconstruct the information set before interpreting the probability. For instance, the October 2026 input vintage supports a December 2026 target under the two-month convention. The annual model for that target uses outcomes ending in November 2025. It incorporates the October 2026 market features without estimating a new set of coefficients in October.
 
 For the December start, the mean model probabilities are 56.9\%, 55.6\% and 51.0\% for one, three and six months. The corresponding historical rates are 60.8\%, 64.7\% and 69.1\%. At the longest horizon, logistic regression estimates 39.3\% while the tree ensemble estimates 62.6\%. The neutral-looking average hides a disagreement large enough to reverse the classification. This calculation was generated in December from the recorded vintage. It illustrates the workflow and carries no claim of an advance trading record.
 
-A useful forward evaluation would archive each new source file and probability before the target period opens, then append the outcome only after the holding window has closed. Researchers could then compare each model with the historical rate, stratify by data vintage, and ask how often a revised input would have changed the position. The dated outputs and separate market and cross-sectional modules support that extension.
-
+\newpage
 \section*{Conclusions}
-The link between a more accurate forecast and a more profitable portfolio depends on where a model improves the ranking, how often its preferred holdings change and what investors can earn while they wait. The characteristic panel makes the first two effects visible. Both learners improve mean rank correlation relative to momentum. Both earn less on the top ten. Trading contributes to the gap, and part of it is already present in gross returns.
+For an investor choosing ten U.S. equity portfolios each month from 1995 to 2025, gradient boosting trailed 12--2 momentum by 0.55 percentage points a year in industries and 1.18 points in size and value after trading costs. Both differences were imprecisely estimated. The evidence offers little basis for switching from momentum to boosting under these constraints.
+
+The size and value results explain why model selection matters. We tuned the models to rank the entire panel, while the portfolio earned returns on only ten positions. Boosting and ridge both achieved higher average rank correlations than momentum in this panel. Both earned less on the positions selected. Giving incumbents more time to recover reduced turnover in both panels, yet it raised net growth only in industries.
 
 The directional experiment points to a third consideration. A high base rate of equity outperformance makes it easy for a probability rule to spend almost every month in stocks. In this sample, a simple trend rule changes exposure much more often and experiences a smaller peak loss. Its estimated return advantage over a comparable static allocation remains imprecise. The evidence supports further investigation of how signals change positions and risk, with limited support for a claim of persistent market timing skill.
 
